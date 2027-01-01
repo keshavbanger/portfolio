@@ -371,14 +371,19 @@ ol {
 }
 
 .brand-badge-ring {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background-color: transparent;
+  border: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+.brand-badge-ring svg {
+  width: 34px;
+  height: 34px;
 }
 
 .brand-text {
@@ -2200,6 +2205,17 @@ body.is-lightbox-open #lightbox {
   transform: translate3d(0, 0, 0);
 }
 
+/* Ensure grid children never force horizontal overflow */
+.hero-content,
+.hero-visual,
+.phase-body,
+.phase-gallery-stack,
+.journey-phases,
+.contact-channels,
+.contact-form-wrap {
+  min-width: 0;
+}
+
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
@@ -2220,8 +2236,14 @@ body.is-lightbox-open #lightbox {
     grid-template-columns: 1fr;
   }
 
-  .journey-layout {
-    grid-template-columns: 220px minmax(0, 1fr);
+  .hero-grid {
+    gap: 32px;
+  }
+
+  .portrait-stage {
+    max-width: 520px;
+    width: 100%;
+    margin-inline: auto;
   }
 
   .metrics-grid,
@@ -2245,48 +2267,11 @@ body.is-lightbox-open #lightbox {
   }
 }
 
-@media (max-width: 768px) {
-  .brand-sub,
-  .nav-pdf-btn {
-    display: none;
-  }
-
-  .portrait-stage {
-    aspect-ratio: 4 / 4.2;
-  }
-
-  .visor-inset-card {
-    width: 88px;
-    top: 12px;
-    right: 12px;
-  }
-
-  .glass-badge-top {
-    top: 12px;
-    left: 12px;
-  }
-
-  .glass-nameplate {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .pillars-strip,
-  .journey-layout,
-  .subgrid-2,
-  .milestone-grid,
-  .detail-list-2col,
-  .metrics-grid,
-  .media-showcase,
-  .awards-grid,
-  .initiatives-bento,
-  .advisory-grid,
-  .lit-meta {
+/* Tablet portrait: stack journey rail cleanly for full card width */
+@media (max-width: 960px) {
+  .journey-layout {
     grid-template-columns: 1fr;
-  }
-
-  .initiative-featured {
-    grid-column: auto;
+    gap: 24px;
   }
 
   .rail-sticky {
@@ -2296,15 +2281,17 @@ body.is-lightbox-open #lightbox {
   .rail-list {
     display: flex;
     overflow-x: auto;
-    gap: 14px;
+    gap: 16px;
     border-top: none;
     border-bottom: 1px solid var(--border-hairline);
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
   }
 
   .rail-item {
     flex: 0 0 auto;
     border-bottom: none;
-    padding: 10px 8px 10px 0;
+    padding: 10px 10px 10px 0;
   }
 
   .rail-item.is-active {
@@ -2313,17 +2300,223 @@ body.is-lightbox-open #lightbox {
     padding-left: 0;
   }
 
-  .rail-quote-box,
+  .rail-quote-box {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --nav-height: 68px;
+    --gutter: 18px;
+    --section-pad: 56px;
+  }
+
+  .brand-sub,
+  .nav-pdf-btn,
+  .visor-inset-card {
+    display: none;
+  }
+
+  .hero {
+    padding-top: calc(var(--nav-height) + 20px);
+    padding-bottom: 32px;
+  }
+
+  .hero-title {
+    font-size: clamp(36px, 10.5vw, 52px);
+    margin-bottom: 14px;
+  }
+
+  .hero-copy {
+    font-size: 15.5px;
+    line-height: 1.52;
+    margin-bottom: 16px;
+  }
+
+  .credential-pills {
+    margin-bottom: 18px;
+    gap: 6px;
+  }
+
+  .credential-pills li {
+    padding: 5px 11px;
+    font-size: 11.5px;
+  }
+
+  .portrait-stage {
+    aspect-ratio: auto;
+    flex-direction: column;
+    align-items: center;
+    padding: 52px 16px 14px;
+  }
+
+  .portrait-photo {
+    width: 86%;
+    max-width: 340px;
+  }
+
+  .glass-badge-top {
+    top: 12px;
+    left: 12px;
+    padding: 7px 11px;
+    gap: 8px;
+  }
+
+  .glass-nameplate {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    margin-top: -12px;
+    padding: 12px 14px;
+  }
+
+  .np-tag {
+    font-size: 10px;
+    padding: 5px 9px;
+  }
+
+  .pillars-strip,
+  .subgrid-2,
+  .milestone-grid,
+  .detail-list-2col,
+  .media-showcase,
+  .awards-grid,
+  .initiatives-bento,
+  .advisory-grid,
+  .lit-meta {
+    grid-template-columns: 1fr;
+  }
+
+  /* Keep 2x2 metrics compact on phones */
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .metric-card {
+    padding: 18px 16px;
+  }
+
+  .metric-value {
+    font-size: clamp(26px, 7.5vw, 34px);
+    margin-bottom: 6px;
+  }
+
+  .metric-label {
+    font-size: 17px;
+  }
+
+  .metric-sub {
+    font-size: 12px;
+  }
+
+  .initiative-featured {
+    grid-column: auto;
+  }
+
   .telemetry-center {
     display: none;
   }
 
+  .manifesto-statement {
+    font-size: clamp(24px, 6.8vw, 34px);
+    line-height: 1.3;
+  }
+
+  .archive-header-bar {
+    align-items: flex-start;
+  }
+
+  .archive-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
   .sphere-viewport {
-    height: 440px;
+    height: clamp(340px, 56vh, 450px);
+  }
+
+  .archive-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
   .lit-plate {
     width: 94vw;
+  }
+
+  .lit-shot {
+    aspect-ratio: 4 / 3;
+  }
+
+  .lit-nav {
+    width: 44px;
+    height: 44px;
+  }
+
+  .channel-actions .btn,
+  .hero-ctas .btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 460px) {
+  :root {
+    --gutter: 14px;
+    --nav-height: 64px;
+  }
+
+  .nav-inner {
+    gap: 8px;
+  }
+
+  .brand-mark {
+    gap: 8px;
+  }
+
+  .brand-badge-ring,
+  .brand-badge-ring svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .brand-wordmark {
+    font-size: 12.5px;
+    letter-spacing: 0.1em;
+  }
+
+  .nav-actions {
+    gap: 6px;
+  }
+
+  .nav-actions .btn-primary.btn-sm {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .menu-toggle {
+    width: 36px;
+    height: 36px;
+    padding: 0 8px;
+  }
+
+  .glass-nameplate {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .archive-controls {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .archive-grid {
+    grid-template-columns: 1fr;
   }
 }
 

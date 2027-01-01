@@ -771,7 +771,7 @@
     phaseSections.forEach((sec) => phaseObserver.observe(sec));
   }
 
-  const navTargets = ['hero', 'journey', 'archive', 'impact', 'initiatives', 'advisory'];
+  const navTargets = ['journey', 'archive', 'impact', 'advisory'];
   if ('IntersectionObserver' in window && segLinks.length) {
     const navObserver = new IntersectionObserver(
       (entries) => {
